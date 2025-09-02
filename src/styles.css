@@ -1,0 +1,286 @@
+body {
+  margin: 0;
+}
+html,
+body,
+#root {
+  height: 100%;
+  background: #602deb;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #AA8FFD;
+  background: linear-gradient(79deg, rgba(170, 143, 253, 1) 0%, rgba(146, 93, 199, 1) 45%, rgba(252, 252, 252, 1) 100%);
+  color: #fff;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 2rem;
+}
+
+/* Navigation */
+.nav-wrapper {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  width: 90%;
+  max-width: 1100px;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(20, 20, 20, 0.4);
+  padding: 0.8rem 2.5rem;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+}
+
+.nav-list {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-item a {
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  border-bottom: 2px solid #9b6acb;
+}
+
+.nav-item a:hover {
+  color: #dbb5ff; /* purple hover */
+}
+
+.btn {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn--register {
+  background: #fff;
+  color: #111;
+  padding: 0.6rem 1.5rem;
+  border-radius: 25px;
+}
+
+.btn--register:hover {
+  opacity: 0.8;
+}
+
+/* Auth card */
+.auth-card {
+  flex: 1;
+  max-width: 450px;
+  background: rgba(25, 25, 25, 0.6);
+  padding: 2.5rem;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+.auth-card-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.input:focus {
+  outline: none;
+  border-color: #a855f7;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+/* Sign-in button */
+.btn-signin {
+  width: 100%;
+  background: linear-gradient(90deg, #a855f7, #575aff);
+  color: #fff;
+  padding: 0.9rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+.btn-signin:hover {
+  opacity: 0.9;
+}
+
+/* Divider */
+.divider {
+  border: none;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 1.5rem 0;
+}
+
+.auth-card__or {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Social login */
+.social-login {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+
+.social-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #fff;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: scale(1.1);
+}
+
+/* Signup */
+.auth-card-signup {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.auth-card-signup-cta {
+  color: #d09eff;
+  cursor: pointer;
+  margin-left: 5px;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .auth-card {
+    margin-top: 5rem;
+    max-width: 70%;
+    backdrop-filter: blur(3px);
+  }
+}
+
+@media (max-width: 600px) {
+  .auth-card {
+    max-width: 80%;
+  }
+  .auth-card-title {
+    font-size: 1.6rem;
+  }
+
+  .input {
+    font-size: 0.75rem;
+  }
+  .auth-card__or {
+    font-size: 0.7rem;
+  }
+  .social-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .auth-card-signup {
+    text-align: center;
+    font-size: 0.7rem;
+  }
+  .nav-item a {
+    font-size: 0.80rem;
+  }
+  .btn--register {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .auth-card {
+    max-width: 97%;
+    padding: 2rem 1rem;
+  }
+  .navlink-1{
+    display: none;
+  }
+}
+
+#musicButton {
+    position: absolute;
+    top: 70px;
+    right: 50px;
+    z-index: 10;
+    transition: all 0.3s ease;
+    background: #fff;
+    color: #111;
+    padding: 0.6rem 1.5rem;
+    border-radius: 25px;
+    border: 0px;
+    font-size: 0.8rem;
+    border: 1px solid rgba(230, 210, 180, 0.3);
+    max-width: 280px;
+    backdrop-filter: blur(20px);
+    font-weight: 600;
+    box-shadow: 0 20px 20px #e1d3ee;
+    transition: 0.6s;
+    cursor: pointer;
+    pointer-events: auto;
+}
+@media only screen and (max-width: 1000px) {
+}
+
+@media only screen and (max-width: 800px) {
+    #musicButton {
+        font-size: 0.7rem;
+        padding: 0.5rem 1.2rem;
+    }
+}
+
+#musicButton:hover {
+    opacity: 0.8;
+}
