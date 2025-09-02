@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="theme-color" content="#000000">
+  <link rel="icon" href="./images/favicon.ico">
+	<link rel="stylesheet" href="../src/styles.css">
+
+	<title>Robot by Unfor with Spline</title>
+</head>
+
+<body>
+	<div id="root"></div>
+
+	<div class="container">
+		<nav class="nav-wrapper">
+			<ul class="nav-list">
+				<li class="nav-item">
+					<a class="navlink" href="#">Home</a>
+				</li>
+				<li class="nav-item navlink-1">
+					<a class="nav-link" href="#">About</a>
+				</li>
+				<li class="nav-item navlink-1">
+					<a class="nav-link" href="#">Biog</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="#">Contact</a>
+				</li>
+			</ul>
+			<button class="btn btn--register">Register</button>
+			<button id="musicButton">Sound</button>
+  		<audio id="backgroundMusic" src="./sound/music.mp3" loop></audio>
+		</nav>
+
+		<div class="auth-card">
+			<h2 class="auth-card-title">Welcome Back !</h2>
+			<form>
+				<input class="input input-email" type="email" name="email" placeholder="Enter Email" required />
+				<input class="input input-password" type="password" name="password" placeholder="Enter Password" required />
+				<button class="btn btn-signin" type="submit">Sign In</button>
+			</form>
+
+
+			<hr class="divider" /> <p class="auth-card__or">Or contunue with:</p>
+
+			<div class="social-login">
+				<img class="social-icon" src="./images/google.webp" alt="google logo" />
+				<img class="social-icon" src="images/facebook.webp" alt="facebook logo" />
+				<img class="social-icon" src="images/apple.png" alt="" />
+			</div>
+
+
+			<p class="auth-card-signup">
+				Don't have an account ?
+				<strong class="auth-card-signup-cta">Create Account !</strong>
+			</p>
+		</div>
+	</div>
+
+</body>
+
+</html>
