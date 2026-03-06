@@ -1,25 +1,6 @@
 import Spline from "@splinetool/react-spline";
 import styled from "styled-components";
 
-/**
- * Music toggle button
- */
-const audio = document.getElementById('backgroundMusic')
-const musicButton = document.getElementById('musicButton')
-let isPlaying = false
-
-musicButton.addEventListener('click', () => {
-    if (!isPlaying) {
-        audio.play()
-        musicButton.textContent = 'Pause'
-        isPlaying = true
-    } else {
-        audio.pause()
-        musicButton.textContent = 'Play'
-        isPlaying = false
-    }
-})
-
 export default function App() {
   return (
     <Wrapper>

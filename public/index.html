@@ -5,16 +5,67 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<meta name="theme-color" content="#000000">
-  <link rel="icon" href="./images/favicon.ico">
-	<link rel="stylesheet" href="../src/styles.css">
+	<link rel="icon" href="./images/favicon.ico">
+	<link rel="stylesheet" href="./loader.css">
 
 	<title>Robot by Unfor with Spline</title>
 </head>
 
 <body>
+
+	<!-- ========== LOADER ========== -->
+	<div class="loader-overlay" id="loaderOverlay">
+		<div class="loader-grid"></div>
+		<div class="loader-scanlines"></div>
+
+		<div class="loader-particles">
+			<div class="particle"></div>
+			<div class="particle"></div>
+			<div class="particle"></div>
+			<div class="particle"></div>
+			<div class="particle"></div>
+			<div class="particle"></div>
+			<div class="particle"></div>
+			<div class="particle"></div>
+		</div>
+
+		<div class="loader-corner tl"></div>
+		<div class="loader-corner tr"></div>
+		<div class="loader-corner bl"></div>
+		<div class="loader-corner br"></div>
+
+		<div class="loader-side-line left"></div>
+		<div class="loader-side-line right"></div>
+
+		<div class="loader-robot">
+			<div class="robot-antenna"></div>
+			<div class="robot-head">
+				<div class="robot-eye left"></div>
+				<div class="robot-eye right"></div>
+				<div class="robot-mouth"></div>
+			</div>
+			<div class="robot-neck"></div>
+		</div>
+
+		<div class="loader-progress-container">
+			<div class="loader-progress-track">
+				<div class="loader-progress-bar" id="loaderProgressBar">
+					<div class="loader-progress-glow"></div>
+				</div>
+			</div>
+		</div>
+
+		<div class="loader-percentage" id="loaderPercentage">0%</div>
+		<div class="loader-text">initializing</div>
+	</div>
+
+	<!-- ========== REACT ROOT ========== -->
 	<div id="root"></div>
 
-	<div class="container">
+	<!-- ========== MAIN CONTENT ========== -->
+	<div class="container content-hidden" id="mainContent">
+
+		<!-- Navigation -->
 		<nav class="nav-wrapper">
 			<ul class="nav-list">
 				<li class="nav-item">
@@ -24,7 +75,7 @@
 					<a class="nav-link" href="#">About</a>
 				</li>
 				<li class="nav-item navlink-1">
-					<a class="nav-link" href="#">Biog</a>
+					<a class="nav-link" href="#">Blog</a>
 				</li>
 				<li class="nav-item">
 					<a class="nav-link" href="#">Contact</a>
@@ -32,26 +83,27 @@
 			</ul>
 			<button class="btn btn--register">Register</button>
 			<button id="musicButton">Sound</button>
-  		<audio id="backgroundMusic" src="./sound/music.mp3" loop></audio>
+			<audio id="backgroundMusic" src="./sound/music.mp3" loop></audio>
 		</nav>
 
+		<!-- Auth Card -->
 		<div class="auth-card">
 			<h2 class="auth-card-title">Welcome Back !</h2>
+
 			<form>
 				<input class="input input-email" type="email" name="email" placeholder="Enter Email" required />
 				<input class="input input-password" type="password" name="password" placeholder="Enter Password" required />
 				<button class="btn btn-signin" type="submit">Sign In</button>
 			</form>
 
-
-			<hr class="divider" /> <p class="auth-card__or">Or contunue with:</p>
+			<hr class="divider" />
+			<p class="auth-card__or">Or continue with:</p>
 
 			<div class="social-login">
 				<img class="social-icon" src="./images/google.webp" alt="google logo" />
-				<img class="social-icon" src="images/facebook.webp" alt="facebook logo" />
-				<img class="social-icon" src="images/apple.png" alt="" />
+				<img class="social-icon" src="./images/facebook.webp" alt="facebook logo" />
+				<img class="social-icon" src="./images/apple.png" alt="apple logo" />
 			</div>
-
 
 			<p class="auth-card-signup">
 				Don't have an account ?
@@ -59,6 +111,68 @@
 			</p>
 		</div>
 	</div>
+
+	<!-- ========== SCRIPTS ========== -->
+	<script>
+		(function() {
+			var bar = document.getElementById('loaderProgressBar');
+			var pct = document.getElementById('loaderPercentage');
+			var overlay = document.getElementById('loaderOverlay');
+			var content = document.getElementById('mainContent');
+			var progress = 0;
+			var done = false;
+
+			function tick() {
+				if (progress >= 99 && !done) return;
+				if (progress >= 100) return;
+
+				if (!done) {
+					var inc = progress < 30 ? Math.random() * 3 + 1
+							: progress < 60 ? Math.random() * 2 + 0.5
+							: progress < 90 ? Math.random() * 1.5 + 0.3
+							: Math.random() * 0.5 + 0.1;
+					progress = Math.min(progress + inc, 99);
+				} else {
+					progress = 100;
+				}
+
+				var r = Math.floor(progress);
+				bar.style.width = r + '%';
+				pct.textContent = r + '%';
+
+				if (r >= 100) {
+					overlay.classList.add('hidden');
+					content.classList.remove('content-hidden');
+					content.classList.add('content-visible');
+					setupMusic();
+					return;
+				}
+				setTimeout(tick, done ? 30 : (Math.random() * 80 + 40));
+			}
+
+			tick();
+
+			window.addEventListener('load', function() {
+				(function check() {
+					if (progress >= 99) { done = true; tick(); }
+					else setTimeout(check, 50);
+				})();
+			});
+
+			function setupMusic() {
+				var a = document.getElementById('backgroundMusic');
+				var b = document.getElementById('musicButton');
+				var playing = false;
+				if (b && a) {
+					b.addEventListener('click', function() {
+						if (!playing) { a.play(); b.textContent = 'Pause'; }
+						else { a.pause(); b.textContent = 'Play'; }
+						playing = !playing;
+					});
+				}
+			}
+		})();
+	</script>
 
 </body>
 
